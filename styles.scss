@@ -1,0 +1,188 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+// Water
+$blue: #066dca;
+$blue-deep: mix(black, $blue, 45%);
+$blue-abyss: mix(black, $blue, 68%);
+$blue-soft: mix(white, $blue, 91%);
+$blue-border: mix(white, $blue, 78%);
+
+// Sand
+$sand: #f4f8f9;
+$sand-shade: #e8f0f3;
+
+// Diver accents, used sparingly
+$fin: #e6ee2e;
+$suit: #9b1242;
+
+// Text
+$ink: mix(black, $blue, 80%);
+
+// Fonts
+$font-family-sans-serif: 'Inter', sans-serif;
+$headings-font-family: 'Lora', serif;
+$headings-font-weight: 600;
+
+// Theme
+$body-bg: $sand;
+$body-color: $ink;
+$headings-color: $blue-abyss;
+$primary: $blue;
+$link-color: $blue-deep;
+$link-hover-color: $suit;
+$border-color: $blue-border;
+$border-radius: 0.75rem;
+$code-bg: $blue-soft;
+$code-color: $blue-abyss;
+$code-block-bg: $sand-shade;
+
+// Navbar and footer
+$navbar-bg: $sand;
+$navbar-fg: $blue-abyss;
+$navbar-hl: $blue;
+$footer-bg: $sand;
+$footer-fg: $blue-deep;
+
+// Layout: tighter margins
+$grid-sidebar-width: 200px;
+$grid-body-width: 1100px;
+$grid-margin-width: 120px;
+$grid-column-gutter-width: 1rem;
+
+/*-- scss:rules --*/
+
+body {
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    border-bottom: 1px solid $blue-border;
+    padding-bottom: 0.4rem;
+}
+
+// Navbar
+.navbar {
+    border: none;
+    box-shadow: none;
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-title,
+.navbar .nav-link,
+.navbar .dropdown-item {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    text-decoration: underline;
+    text-decoration-color: $fin;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+}
+
+// Links
+a {
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+// Images and cards
+main img {
+    border-radius: $border-radius;
+}
+
+.quarto-grid-item.card {
+    background: white;
+    border: 1px solid $blue-border;
+    border-radius: $border-radius;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba($blue-deep, 0.14);
+    }
+}
+
+// Details
+blockquote {
+    border-left: 3px solid $blue;
+    color: $blue-deep;
+}
+
+div.sourceCode {
+    border: 1px solid $blue-border;
+    border-radius: $border-radius;
+}
+
+.nav-footer {
+    border-top: 1px solid $blue-border;
+}
+
+::selection {
+    background: rgba($fin, 0.5);
+    color: $blue-abyss;
+}
+
+div[class*="quarto-about-"],
+div[class*="quarto-about-"] .about-entity,
+div[class*="quarto-about-"] .about-contents {
+    border: none !important;
+}
+
+// Listings on the about page
+.quarto-listing-default .quarto-post {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid $blue-border;
+
+    .metadata {
+        display: none; // removes the empty left column
+    }
+
+    .body {
+        order: 1;
+        flex: 1;
+        text-align: justify;
+        hyphens: auto;
+    }
+
+    .thumbnail {
+        order: 2;
+        flex: 0 0 190px;
+        margin: 0;
+
+        p {
+            margin: 0;
+        }
+
+        img {
+            width: 100%;
+            height: auto !important;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            border: 1px solid $blue-border;
+        }
+    }
+
+    h3.listing-title {
+        margin: 0;
+        padding: 0;
+        border: none;
+        font-size: 1.3rem;
+        text-align: left;
+    }
+}
